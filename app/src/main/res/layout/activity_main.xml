@@ -7,18 +7,12 @@
 	android:layout_height="match_parent"
 	tools:context=".main.ui.MainActivity">
 
-	<eightbitlab.com.blurview.BlurTarget
-		android:id="@+id/blurTarget"
+	<androidx.fragment.app.FragmentContainerView
+		android:id="@id/container"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"
-		app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior">
-
-		<androidx.fragment.app.FragmentContainerView
-			android:id="@id/container"
-			android:layout_width="match_parent"
-			android:layout_height="match_parent"
-			tools:layout="@layout/fragment_list" />
-	</eightbitlab.com.blurview.BlurTarget>
+		app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior"
+		tools:layout="@layout/fragment_list" />
 
 	<com.google.android.material.appbar.AppBarLayout
 		android:id="@+id/appbar"
@@ -255,15 +249,6 @@
 		android:layout_gravity="bottom|center_horizontal"
 		android:visibility="gone"
 		tools:visibility="visible" />
-
-	<eightbitlab.com.blurview.BlurView
-		android:id="@+id/bottomNavBlur"
-		android:layout_width="match_parent"
-		android:layout_height="104dp"
-		android:layout_gravity="bottom"
-		android:background="@android:color/transparent"
-		android:importantForAccessibility="no"
-		app:blurOverlayColor="?attr/colorSurface" />
 
 	<org.koitharu.kotatsu.core.ui.widgets.FloatingBottomNavigationView
 		android:id="@+id/bottomNav"

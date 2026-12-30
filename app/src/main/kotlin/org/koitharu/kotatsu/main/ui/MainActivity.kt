@@ -48,7 +48,6 @@ import com.google.android.material.appbar.AppBarLayout.LayoutParams.SCROLL_FLAG_
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.google.android.material.search.SearchView
 import dagger.hilt.android.AndroidEntryPoint
-import eightbitlab.com.blurview.BlurView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.channels.trySendBlocking
@@ -153,6 +152,8 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), AppBarOwner, BottomNav
 	private var lastBottomInset = 0
 	private val shrinkFabRunnable = Runnable { viewBinding.fab?.shrink() }
 	private var navSystemBarBottom: Int = 0
+	private var barBlur: BarBlur? = null
+	private var lastStatusBarZone = 0f
 	private var activeScreenFilter: String = ""
 
 	private val voiceInputLauncher = registerForActivityResult(VoiceInputContract()) { text ->
@@ -182,7 +183,6 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), AppBarOwner, BottomNav
 		}
 
 		setContentView(ActivityMainBinding.inflate(layoutInflater))
-		setupFrostedBlur()
 
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && savedInstanceState == null && isTaskRoot) {
 			val now = SystemClock.uptimeMillis()
@@ -437,6 +437,8 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), AppBarOwner, BottomNav
 			(barsInsets.top * StatusBarScrim.HEIGHT_FACTOR).roundToInt()
 		}
 		viewBinding.statusBarScrim.updateLayoutParams { height = statusBarZone }
+		lastStatusBarZone = statusBarZone.toFloat()
+		barBlur?.statusBarZone = lastStatusBarZone
 		updateContainerBottomMargin()
 
 		val hasRail = viewBinding.navRail != null
@@ -823,21 +825,18 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), AppBarOwner, BottomNav
 		}
 	}
 
-	private fun setupFrostedBlur() {
-		val blurTarget = viewBinding.blurTarget ?: return
-		viewBinding.bottomNavBlur?.let { blurView ->
-			blurView
-				.setupWith(blurTarget)
-				.setFrameClearDrawable(window.decorView.background)
-				.setBlurRadius(22f)
-		}
-	}
-
 	private fun onBarBlurChanged() {
-		// BlurView selects the best available rendering path for the device API level:
-		// RenderEffect on Android 12+, OpenGL on Android 10-11, and a legacy fallback below.
-		viewBinding.bottomNavBlur?.isVisible = settings.isBarBlurEnabled
-		viewBinding.statusBarScrim.isVisible = true
+		val enabled = settings.isBarBlurEnabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+		val blur = if (enabled) {
+			barBlur ?: BarBlur(viewBinding.container, viewBinding.bottomNav).also {
+				it.statusBarZone = lastStatusBarZone
+				barBlur = it
+			}
+		} else {
+			barBlur
+		}
+		blur?.isEnabled = enabled
+		viewBinding.statusBarScrim.isVisible = blur?.isEnabled != true
 	}
 
 	private fun updateContainerBottomMargin() {

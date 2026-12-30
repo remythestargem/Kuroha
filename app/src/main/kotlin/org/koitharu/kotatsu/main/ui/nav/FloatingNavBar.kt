@@ -1022,14 +1022,14 @@ fun FloatingNavBar(
 					Spacer(
 						modifier = Modifier
 							.matchParentSize()
-							.background(color = barColor.copy(alpha = 0.68f), shape = BarShape)
-							.border(1.dp, Color.White.copy(alpha = 0.16f), BarShape),
+							.background(color = barColor.copy(alpha = 0.48f), shape = BarShape)
+							.border(1.dp, Color.White.copy(alpha = 0.24f), BarShape),
 					)
 					val density = LocalDensity.current
 					val magBorderStroke = remember(density) { Stroke(width = with(density) { 1.dp.toPx() }) }
 					Row(
 						modifier = Modifier
-							.heightIn(min = 64.dp)
+							.heightIn(min = 58.dp)
 							.onPlaced { layoutState.onRowPlaced(it) }
 							.drawBehind {
 								layoutState.layoutTick
@@ -1188,7 +1188,7 @@ fun FloatingNavBar(
 										}
 										// Selection is routed through the host NavigationBarView, whose
 										// listener (MainNavigationDelegate) already performs the CONFIRM
-										// haptic — firing one here too would double-buzz. Reselecting the
+										// haptic â firing one here too would double-buzz. Reselecting the
 										// current tab stays silent.
 										if (item.id == activeMenuId || item.id == pendingDrop) {
 											onItemReselected(item.id)
@@ -1306,7 +1306,7 @@ private fun FloatingNavItem(
 
 	Box(
 		modifier = modifier
-			.height(48.dp)
+			.height(44.dp)
 			.clickable(
 				interactionSource = interactionSource,
 				indication = null,
@@ -1332,7 +1332,7 @@ private fun FloatingNavItem(
 						scaleY = 1f
 					}
 				}
-				.padding(horizontal = 14.dp),
+				.padding(horizontal = 10.dp),
 			verticalAlignment = Alignment.CenterVertically,
 			horizontalArrangement = Arrangement.Center,
 		) {
@@ -1347,7 +1347,7 @@ private fun FloatingNavItem(
 			) {
 				// Use a real ImageView so the AnimatedStateListDrawable's enter/leave morphs
 				// (avd_*_enter / avd_*_leave) actually tick. Painting an AVD onto Compose's
-				// canvas via a custom Painter doesn't reliably drive the platform animator —
+				// canvas via a custom Painter doesn't reliably drive the platform animator â
 				// ImageView does, because it's the same path the native BottomNavigationView uses.
 				NavIcon(
 					resId = item.icon,
@@ -1370,9 +1370,9 @@ private fun FloatingNavItem(
 				val baseLabelStyle = LocalTextStyle.current
 				val labelStyle = remember(baseLabelStyle) {
 					baseLabelStyle.merge(
-						fontSize = 14.sp,
-						lineHeight = 20.sp,
-						fontWeight = FontWeight.Bold,
+						fontSize = 13.sp,
+						lineHeight = 18.sp,
+						fontWeight = FontWeight.SemiBold,
 					)
 				}
 				// BasicText's color lambda is read at draw time, so the label recolors without recomposing.
@@ -1395,7 +1395,7 @@ private val SELECTOR_STATE_UNCHECKED = intArrayOf(-android.R.attr.state_checked)
  * Renders a selector drawable (state-list with `<animated-selector>` transitions) inside
  * Compose by hosting a real [ImageView]. We use ImageView rather than a custom [Painter]
  * because `AnimatedVectorDrawable`'s animator pipeline doesn't reliably tick when painted
- * onto Compose's generic canvas — wrapping in a View matches the path the platform
+ * onto Compose's generic canvas â wrapping in a View matches the path the platform
  * `BottomNavigationView` uses, where these morphs are known to work.
  *
  * The [selected] flag drives the drawable state via [ImageView.setImageState], which is

@@ -374,13 +374,13 @@ private fun DiscoverFilterBar(
 	val filterLabel = if (activeParts.isEmpty()) {
 		stringResource(R.string.filter)
 	} else {
-		activeParts.joinToString(" · ")
+		activeParts.joinToString(" Â· ")
 	}
 
 	Row(
 		modifier = Modifier
 			.fillMaxWidth()
-			.padding(horizontal = 16.dp, vertical = 8.dp),
+			.padding(horizontal = 16.dp, vertical = 6.dp),
 		horizontalArrangement = Arrangement.SpaceBetween,
 		verticalAlignment = Alignment.CenterVertically,
 	) {
@@ -412,7 +412,7 @@ private fun DiscoverFilterBar(
 				color = if (hasActiveFilters) cs.primary else cs.surfaceContainer,
 				contentColor = if (hasActiveFilters) cs.onPrimary else cs.onSurfaceVariant,
 				modifier = Modifier
-					.heightIn(min = 44.dp)
+					.heightIn(min = 40.dp)
 					.clip(CircleShape)
 					.clickable {
 						haptic(HapticEffect.CONFIRM)
@@ -420,18 +420,18 @@ private fun DiscoverFilterBar(
 					},
 			) {
 				Row(
-					modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+					modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
 					verticalAlignment = Alignment.CenterVertically,
 					horizontalArrangement = Arrangement.spacedBy(6.dp),
 				) {
 					Icon(
 						painter = painterResource(R.drawable.ic_filter_menu),
 						contentDescription = null,
-						modifier = Modifier.size(18.dp),
+						modifier = Modifier.size(16.dp),
 					)
 					Text(
 						text = filterLabel,
-						style = MaterialTheme.typography.labelLarge,
+						style = MaterialTheme.typography.labelMedium,
 						fontWeight = FontWeight.SemiBold,
 						maxLines = 1,
 						overflow = TextOverflow.Ellipsis,
@@ -445,7 +445,7 @@ private fun DiscoverFilterBar(
 					color = cs.surfaceContainer,
 					contentColor = cs.onSurfaceVariant,
 					modifier = Modifier
-						.size(44.dp)
+						.size(40.dp)
 						.clip(CircleShape)
 						.clickable {
 							haptic(HapticEffect.CONFIRM)
@@ -614,18 +614,19 @@ private fun FilterPill(
 ) {
 	val cs = MaterialTheme.colorScheme
 	Surface(
-		shape = RoundedCornerShape(14.dp),
-		color = if (selected) cs.primaryContainer else cs.surfaceContainerHigh,
+		shape = RoundedCornerShape(16.dp),
+		color = if (selected) cs.primaryContainer.copy(alpha = 0.84f) else cs.surfaceContainerHigh.copy(alpha = 0.72f),
 		contentColor = if (selected) cs.onPrimaryContainer else cs.onSurface,
+		border = BorderStroke(1.dp, Color.White.copy(alpha = if (selected) 0.24f else 0.18f)),
 		modifier = Modifier
-			.clip(RoundedCornerShape(14.dp))
+			.clip(RoundedCornerShape(16.dp))
 			.clickable(onClick = onClick),
 	) {
 		Text(
 			text = label,
-			style = MaterialTheme.typography.labelLarge,
-			fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-			modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+			style = MaterialTheme.typography.labelMedium,
+			fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+			modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
 		)
 	}
 }

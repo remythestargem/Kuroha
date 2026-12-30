@@ -824,16 +824,19 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), AppBarOwner, BottomNav
 	}
 
 	private fun setupFrostedBlur() {
-		viewBinding.bottomNavBlur
-			.setupWith(viewBinding.blurTarget)
-			.setFrameClearDrawable(window.decorView.background)
-			.setBlurRadius(22f)
+		val blurTarget = viewBinding.blurTarget ?: return
+		viewBinding.bottomNavBlur?.let { blurView ->
+			blurView
+				.setupWith(blurTarget)
+				.setFrameClearDrawable(window.decorView.background)
+				.setBlurRadius(22f)
+		}
 	}
 
 	private fun onBarBlurChanged() {
 		// BlurView selects the best available rendering path for the device API level:
 		// RenderEffect on Android 12+, OpenGL on Android 10-11, and a legacy fallback below.
-		viewBinding.bottomNavBlur.isVisible = settings.isBarBlurEnabled
+		viewBinding.bottomNavBlur?.isVisible = settings.isBarBlurEnabled
 		viewBinding.statusBarScrim.isVisible = true
 	}
 

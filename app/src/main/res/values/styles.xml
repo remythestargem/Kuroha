@@ -226,11 +226,12 @@
 	</style>
 
 	<style name="Widget.Kotatsu.Details.ChapterCard.Expressive" parent="Widget.Material3.CardView.Filled">
-		<item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
 		<item name="cardElevation">0dp</item>
 		<item name="rippleColor">?attr/colorPrimary</item>
-		<item name="strokeWidth">0dp</item>
 		<item name="shapeAppearance">@style/ShapeAppearance.Kotatsu.Details.ChapterCard</item>
+		<item name="cardBackgroundColor">@color/glass_surface</item>
+		<item name="strokeColor">@color/glass_stroke</item>
+		<item name="strokeWidth">1dp</item>
 	</style>
 
 	<style name="Widget.Kotatsu.Details.ChapterGridCard" parent="Widget.Material3.CardView.Outlined" />
@@ -1097,7 +1098,7 @@
 		<item name="shapeAppearance">@xml/kotatsu_m3e_button_group_outer_shape</item>
 	</style>
 	<style name="Widget.Kotatsu.ReaderFloatingToolbar" parent="Widget.Material3.FloatingToolbar">
-		<item name="backgroundTint">?attr/colorSurfaceContainer</item>
+		<item name="backgroundTint">@color/glass_surface</item>
 		<item name="elevation">6dp</item>
 	</style>
 	<style name="Widget.Kotatsu.ReaderFloatingToolbar.IconButton" parent="Widget.Material3Expressive.Button.IconButton.Standard">

@@ -44,7 +44,8 @@ internal fun SectionCard(
 		.then(modifier)
 	Surface(
 		shape = RoundedCornerShape(CARD_CORNER),
-		color = MaterialTheme.colorScheme.surfaceContainerHigh,
+		color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.6f),
+		border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.16f)),
 		modifier = if (onClick != null) base.clickable(onClick = onClick) else base,
 	) {
 		Column(modifier = Modifier.padding(20.dp), content = content)

@@ -1,21 +1,26 @@
-name: Build Test Artifact
+name: Build
 
 on:
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       build_type:
         description: 'Build variant to compile'
         required: true
-        default: 'release'
+        default: 'debug'
         type: choice
         options:
           - release
           - debug
 
 jobs:
-  build-artifact:
-    name: Build APK Artifact (${{ inputs.build_type }})
+  build:
+    name: Build APK (${{ inputs.build_type || 'debug' }})
     runs-on: ubuntu-latest
+    env:
+      BUILD_TYPE: ${{ inputs.build_type || 'debug' }}
 
     steps:
       - name: Checkout repository
@@ -64,7 +69,7 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Decode custom keystore (if provided in secrets)
-        if: inputs.build_type == 'release'
+        if: env.BUILD_TYPE == 'release'
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
@@ -78,7 +83,7 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ "${{ inputs.build_type }}" = "release" ]; then
+          if [ "$BUILD_TYPE" = "release" ]; then
             ./gradlew :app:assembleRelease --stacktrace
           else
             ./gradlew :app:assembleDebug --stacktrace
@@ -87,7 +92,7 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: kuroha-${{ inputs.build_type }}-apk
+          name: kuroha-${{ env.BUILD_TYPE }}-apk
           path: |
-            app/build/outputs/apk/${{ inputs.build_type }}/*.apk
+            app/build/outputs/apk/${{ env.BUILD_TYPE }}/*.apk
           retention-days: 7

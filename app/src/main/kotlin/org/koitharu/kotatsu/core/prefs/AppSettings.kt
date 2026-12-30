@@ -117,7 +117,7 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
 		get() = prefs.getBoolean(KEY_NAV_PINNED, true)
 
 	val isBarBlurEnabled: Boolean
-		get() = prefs.getBoolean(KEY_BAR_BLUR, false)
+		get() = prefs.getBoolean(KEY_BAR_BLUR, true)
 
 	val isLegacyNavigationBar: Boolean
 		get() = prefs.getBoolean(KEY_NAV_LEGACY, false)

@@ -153,8 +153,9 @@ fun SettingsItem(
 		} else {
 			shape
 		},
-		color = surfaceColor,
+		color = surfaceColor.copy(alpha = 0.72f),
 		contentColor = contentColor,
+		border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.16f)),
 	) {
 		Column(
 			modifier = if (onClick != null && enabled) {

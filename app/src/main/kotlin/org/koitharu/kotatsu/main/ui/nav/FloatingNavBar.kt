@@ -1022,7 +1022,8 @@ fun FloatingNavBar(
 					Spacer(
 						modifier = Modifier
 							.matchParentSize()
-							.background(color = barColor, shape = BarShape),
+							.background(color = barColor.copy(alpha = 0.68f), shape = BarShape)
+							.border(1.dp, Color.White.copy(alpha = 0.16f), BarShape),
 					)
 					val density = LocalDensity.current
 					val magBorderStroke = remember(density) { Stroke(width = with(density) { 1.dp.toPx() }) }

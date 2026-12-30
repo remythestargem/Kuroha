@@ -377,7 +377,8 @@ internal fun TagsSection(tags: List<ChipsView.ChipModel>, accent: Color, onTagCl
 internal fun TagToggleChip(text: String, accent: Color, expanded: Boolean, onClick: () -> Unit) {
 	Surface(
 		shape = RoundedCornerShape(15.dp),
-		color = MaterialTheme.colorScheme.surfaceContainerHigh,
+		color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.6f),
+		border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.16f)),
 		onClick = onClick,
 	) {
 		Row(
@@ -421,7 +422,8 @@ internal fun ScrobblingSection(
 		items.forEachIndexed { index, info ->
 			Surface(
 				shape = RoundedCornerShape(20.dp),
-				color = MaterialTheme.colorScheme.surfaceContainerHigh,
+				color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.6f),
+				border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.16f)),
 				onClick = { onCardClick(index) },
 				modifier = Modifier.fillMaxWidth(),
 			) {

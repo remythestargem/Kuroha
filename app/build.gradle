@@ -221,6 +221,7 @@ composeCompiler {
 }
 
 dependencies {
+	implementation 'com.github.Dimezis:BlurView:version-4.0.0'
 	coreLibraryDesugaring libs.desugar.jdk.libs
 	implementation libs.kotlin.stdlib
 	implementation libs.kotlinx.coroutines.android
